@@ -1,58 +1,35 @@
-<!DOCTYPE html>
-<html>
-<head>
-<style>
-table {
-    width: 60%;
-    border-collapse: collapse;
-}
 
-table, th, td {
-    border: 1px solid black;
-}
+SELECT name, salary
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+);
 
-th, td {
-    padding: 10px;
-}
-</style>
-</head>
-<body>
+SELECT product_name, price
+FROM products
+WHERE price > (
+    SELECT MIN(price)
+    FROM orders
+);
 
-<h2>Unordered List (Shopping List)</h2>
-<ul>
-    <li>Milk</li>
-    <li>Vegetables
-        <ul>
-            <li>Carrot</li>
-            <li>Onion</li>
-        </ul>
-    </li>
-    <li>Bread</li>
-</ul>
+SELECT customer_name
+FROM customers
+WHERE id IN (
+    SELECT customer_id
+    FROM orders
+);
 
-<h2>Ordered List (Steps)</h2>
-<ol>
-    <li>Start Computer</li>
-    <li>Open Browser</li>
-    <li>Search on Google</li>
-</ol>
+SELECT customer_name,
+       (SELECT COUNT(*)
+        FROM orders
+        WHERE orders.customer_id = customers.id) AS order_count
+FROM customers;
 
-<h2>Table Example</h2>
-<table>
-    <tr>
-        <th>Name</th>
-        <th colspan="2">Details</th>
-    </tr>
-    <tr>
-        <td rowspan="2">John</td>
-        <td>Age</td>
-        <td>21</td>
-    </tr>
-    <tr>
-        <td>City</td>
-        <td>Chennai</td>
-    </tr>
-</table>
-
-</body>
-</html>
+SELECT product_name
+FROM products
+WHERE EXISTS (
+    SELECT 1
+    FROM products
+    WHERE product_name = 'Laptop'
+);
